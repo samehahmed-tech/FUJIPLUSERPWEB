@@ -1,0 +1,29 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "main main main main main main main main main main main main"
+    "reports reports reports reports quicktour quicktour quicktour quicktour quicktour quicktour quicktour quicktour"
+    "docs docs docs docs docs stock stock stock stock stock stock stock";
+  gap: 2rem;
+  height: 100%;
+}
+
+.main-tiles { grid-area: main; }
+.reports-tiles { grid-area: reports; }
+.quicktour-tiles { grid-area: quicktour; }
+.docs-tiles { grid-area: docs; }
+.stock-tiles { grid-area: stock; }
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "reports"
+      "quicktour"
+      "docs"
+      "stock";
+  }
+}
